@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguro de Danos · Estudo para Certificação · Itaú Seguros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#EC7000;
+    --orange-bright:#FF8B3D;
+    --orange-dark:#B85700;
+    --orange-light:#FFF1E1;
+    --navy:#0A2540;
+    --header-h:190px;
+    --navy-2:#123258;
+    --teal:#2F6E8E;
+    --amber:#B45309;
+    --ok:#2F7D5A;
+    --warn:#A23B2E;
+    --bg:#FBF9F5;
+    --surface:#FFFFFF;
+    --border:#E8E1D3;
+    --text:#171A1F;
+    --muted:#5B6270;
+    --radius-lg:18px;
+    --radius-md:12px;
+    --radius-sm:8px;
+    --shadow-sm:0 1px 2px rgba(10,37,64,.06);
+    --shadow-md:0 8px 24px rgba(10,37,64,.08);
+    --font-display:'Sora', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--orange-light); color:var(--orange-dark);}
+
+  /* ---------- Header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:50;
+    background:
+      radial-gradient(1200px 260px at 15% -60%, rgba(255,255,255,.20), transparent 60%),
+      linear-gradient(120deg, var(--orange) 0%, var(--orange-dark) 100%);
+    color:#fff;
+    border-bottom:3px solid var(--navy);
+    box-shadow:var(--shadow-md);
+  }
+  .top-inner{
+    max-width:1240px; margin:0 auto;
+    padding:18px 28px 16px;
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .logo-itau{
+    flex:0 0 auto;
+    width:58px;height:58px;border-radius:16px;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.22);
+  }
+  .logo-itau span{
+    font-family:var(--font-display); font-weight:800; font-size:1.28rem;
+    color:var(--orange); letter-spacing:-.03em; text-transform:lowercase;
+  }
+  .top-text{flex:1 1 320px; min-width:220px;}
+  .top-text h1.titulo-principal{
+    margin:0; font-family:var(--font-display); font-weight:800;
+    font-size:2.15rem; letter-spacing:-.01em; color:#fff; line-height:1.15;
+  }
+  .top-text .subtitulo-principal{
+    margin:.3rem 0 0; font-family:var(--font-display); font-weight:700;
+    font-size:1.22rem; letter-spacing:-.005em; color:var(--navy);
+  }
+  .progress-wrap{
+    flex:0 0 auto; min-width:210px;
+    background:rgba(10,37,64,.14);
+    border:1px solid rgba(10,37,64,.28);
+    border-radius:var(--radius-md);
+    padding:10px 14px;
+  }
+  .progress-label{
+    display:flex; justify-content:space-between; font-size:.72rem;
+    color:rgba(255,255,255,.92); font-family:var(--font-display); font-weight:600;
+    letter-spacing:.03em; margin-bottom:6px;
+  }
+  .progress-label b{color:#fff;}
+  .progress-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.3); overflow:hidden;}
+  .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--navy),var(--navy-2));
+    border-radius:99px; transition:width .4s ease;}
+
+  .search-row{
+    max-width:1240px;margin:0 auto; padding:0 28px 16px;
+  }
+  .search-box{
+    display:flex; align-items:center; gap:10px;
+    background:rgba(255,255,255,.94);
+    border-radius:99px; padding:9px 16px;
+    box-shadow:var(--shadow-sm);
+  }
+  .search-box svg{flex:0 0 auto;width:17px;height:17px;color:var(--muted);}
+  .search-box input{
+    border:none;outline:none;flex:1;font-family:var(--font-body);
+    font-size:.9rem; color:var(--text); background:transparent;
+  }
+  .search-box input::placeholder{color:#9aa1ad;}
+
+  /* ---------- Layout ---------- */
+  .shell{
+    max-width:1240px; margin:0 auto; padding:26px 28px 80px;
+    display:grid; grid-template-columns:236px 1fr; gap:32px;
+    align-items:start;
+  }
+  nav.toc{
+    position:sticky; top:calc(var(--header-h) + 14px);
+    max-height:calc(100vh - var(--header-h) - 28px);
+    overflow-y:auto; overscroll-behavior:contain;
+    scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+    display:flex; flex-direction:column; gap:4px;
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:14px; box-shadow:var(--shadow-sm);
+  }
+  nav.toc::-webkit-scrollbar{width:6px;}
+  nav.toc::-webkit-scrollbar-track{background:transparent;}
+  nav.toc::-webkit-scrollbar-thumb{background:var(--border); border-radius:99px;}
+  nav.toc::-webkit-scrollbar-thumb:hover{background:var(--orange);}
+  nav.toc .toc-title{
+    font-family:var(--font-display); font-size:.7rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.1em; color:var(--muted);
+    padding:4px 10px 8px;
+  }
+  nav.toc a{
+    display:flex; align-items:center; gap:8px;
+    text-decoration:none; color:var(--text);
+    font-size:.84rem; font-weight:600; font-family:var(--font-body);
+    padding:8px 10px; border-radius:var(--radius-sm);
+    transition:background .15s ease, color .15s ease;
+  }
+  nav.toc a .n{
+    font-family:var(--font-display); font-size:.68rem; font-weight:700;
+    color:#fff; background:var(--navy); width:20px;height:20px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center; flex:0 0 auto;
+  }
+  nav.toc a:hover{background:var(--orange-light); color:var(--orange-dark);}
+  nav.toc a.special .n{background:var(--orange);}
+
+  main{min-width:0;}
+
+  /* ---------- Tema section ---------- */
+  section.tema{
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:var(--radius-lg); margin-bottom:30px; overflow:hidden;
+    box-shadow:var(--shadow-sm); scroll-margin-top:calc(var(--header-h) + 24px);
+  }
+  .tema-head{
+    display:flex; gap:18px; align-items:flex-start;
+    padding:26px 28px 22px; border-bottom:1px solid var(--border);
+    background:
+      linear-gradient(180deg, var(--orange-light) 0%, rgba(255,255,255,0) 90%);
+  }
+  .stamp{
+    flex:0 0 auto; width:64px; height:64px; border-radius:50%;
+    border:2px dashed var(--orange-dark);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-6deg); background:#fff;
+    box-shadow:var(--shadow-sm);
+  }
+  .stamp span.k{font-family:var(--font-display); font-size:.52rem; font-weight:700;
+    letter-spacing:.12em; color:var(--orange-dark); text-transform:uppercase;}
+  .stamp span.v{font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:var(--orange-dark); line-height:1;}
+  .tema-head-text{flex:1;}
+  .tema-head-text h2{
+    margin:.1rem 0 .35rem; font-family:var(--font-display); font-weight:700;
+    font-size:1.4rem; color:var(--navy); letter-spacing:-.01em;
+  }
+  .tema-head-text p{margin:0; font-size:.92rem; color:var(--muted); max-width:680px;}
+  .tema-actions{display:flex; gap:8px; margin-top:14px;}
+  .btn-mini{
+    font-family:var(--font-display); font-size:.7rem; font-weight:700;
+    letter-spacing:.03em; text-transform:uppercase;
+    border:1px solid var(--border); background:#fff; color:var(--navy);
+    padding:7px 12px; border-radius:99px; cursor:pointer; transition:all .15s ease;
+  }
+  .btn-mini:hover{border-color:var(--orange); color:var(--orange-dark); background:var(--orange-light);}
+
+  .tema-body{padding:8px 28px 26px;}
+
+  .nivel-group{margin-top:20px;}
+  .nivel-label{
+    display:flex; align-items:center; gap:9px;
+    font-family:var(--font-display); font-size:.76rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--muted);
+    margin-bottom:10px;
+  }
+  .nivel-dot{width:9px;height:9px;border-radius:50%; flex:0 0 auto;}
+  .lvl-1 .nivel-dot{background:var(--navy);}
+  .lvl-2 .nivel-dot{background:var(--teal);}
+  .lvl-3 .nivel-dot{background:var(--orange);}
+  .lvl-4 .nivel-dot{background:var(--amber);}
+
+  .qa-card{
+    border:1px solid var(--border); border-left-width:4px;
+    border-radius:var(--radius-md); background:#fff;
+    margin-bottom:10px; overflow:hidden;
+    transition:box-shadow .18s ease, border-color .18s ease;
+  }
+  .qa-card:hover{box-shadow:var(--shadow-sm);}
+  .qa-card.lvl-1{border-left-color:var(--navy);}
+  .qa-card.lvl-2{border-left-color:var(--teal);}
+  .qa-card.lvl-3{border-left-color:var(--orange);}
+  .qa-card.lvl-4{border-left-color:var(--amber);}
+  .qa-card.visited{background:#FEFDFB;}
+
+  .qa-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; gap:12px;
+    padding:14px 16px; font-family:var(--font-body); font-weight:600;
+    font-size:.94rem; color:var(--text);
+  }
+  .qa-q .chev{
+    flex:0 0 auto; width:18px;height:18px; color:var(--muted);
+    transition:transform .22s ease; margin-left:auto;
+  }
+  .qa-card.open .qa-q .chev{transform:rotate(180deg); color:var(--orange-dark);}
+  .qa-q .qmark{
+    flex:0 0 auto; font-family:var(--font-display); font-weight:800; font-size:.78rem;
+    width:22px;height:22px;border-radius:6px; display:flex;align-items:center;justify-content:center;
+    color:#fff;
+  }
+  .lvl-1 .qmark{background:var(--navy);}
+  .lvl-2 .qmark{background:var(--teal);}
+  .lvl-3 .qmark{background:var(--orange);}
+  .lvl-4 .qmark{background:var(--amber);}
+
+  .qa-a{
+    max-height:0; overflow:hidden; transition:max-height .28s ease;
+  }
+  .qa-a-inner{
+    padding:0 16px 16px 52px; font-size:.9rem; color:var(--muted); line-height:1.65;
+  }
+  .qa-a-inner b{color:var(--text);}
+  .qa-a-inner .resp-tag{
+    display:inline-block; font-family:var(--font-display); font-size:.65rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.06em; color:var(--ok);
+    background:#EAF5EF; padding:2px 8px; border-radius:99px; margin-bottom:6px;
+  }
+
+  /* ---------- Fórmulas ---------- */
+  .formula-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+    gap:16px; padding:8px 28px 26px;
+  }
+  .formula-card{
+    border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:18px; background:linear-gradient(180deg,#fff, #FCFAF6);
+  }
+  .formula-card h4{
+    margin:0 0 8px; font-family:var(--font-display); font-size:.95rem; color:var(--navy);
+  }
+  .formula-box{
+    font-family:var(--font-mono); font-size:.95rem; background:var(--navy);
+    color:#FFDCB0; padding:10px 12px; border-radius:var(--radius-sm); margin-bottom:10px;
+    letter-spacing:.01em;
+  }
+  .formula-card .vars{font-size:.8rem; color:var(--muted); margin:0 0 8px;}
+  .formula-card .regra{
+    font-size:.8rem; padding:8px 10px; border-radius:var(--radius-sm);
+    background:var(--orange-light); color:var(--orange-dark); font-weight:600;
+  }
+
+  /* ---------- Simulado ---------- */
+  .simulado-head{
+    padding:26px 28px 6px;
+  }
+  .badge-final{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--font-display); font-size:.68rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--navy);
+    background:var(--orange-light); border:1px solid #F4CFA0;
+    padding:4px 10px; border-radius:99px; margin-bottom:10px;
+  }
+  #contador-simulado{font-family:var(--font-display); font-weight:700; color:var(--navy);}
+
+  /* ---------- Apresentação (slides na íntegra) ---------- */
+  .slides-wrap{padding:8px 28px 30px; display:flex; flex-direction:column; gap:14px;}
+  .slide-card{
+    border:1px solid var(--border); border-radius:var(--radius-md);
+    background:#fff; overflow:hidden;
+  }
+  .slide-card-head{
+    display:flex; align-items:center; gap:10px;
+    padding:12px 18px; border-bottom:1px solid var(--border);
+    background:#FBF9F5;
+  }
+  .slide-n{
+    font-family:var(--font-display); font-weight:700; font-size:.68rem;
+    color:#fff; background:var(--navy); padding:3px 9px; border-radius:99px;
+    letter-spacing:.04em; flex:0 0 auto;
+  }
+  .slide-card-head h4{
+    margin:0; font-family:var(--font-display); font-size:.98rem; color:var(--navy); font-weight:700;
+  }
+  .slide-card-body{padding:14px 18px 18px; font-size:.88rem; color:var(--text); line-height:1.65;}
+  .slide-card-body ul{margin:6px 0; padding-left:20px;}
+  .slide-card-body li{margin-bottom:4px;}
+  .slide-card-body p{margin:0 0 8px;}
+  .slide-card-body .form{
+    font-family:var(--font-mono); background:var(--navy); color:#FFDCB0;
+    padding:8px 12px; border-radius:var(--radius-sm); display:inline-block; margin:6px 0;
+  }
+
+  .slide-card.tipo-divisor{
+    background:linear-gradient(120deg, var(--navy), var(--navy-2));
+  }
+  .slide-card.tipo-divisor .slide-card-head{background:transparent; border-bottom:1px solid rgba(255,255,255,.18);}
+  .slide-card.tipo-divisor .slide-card-head h4{color:#fff; font-size:1.2rem;}
+  .slide-card.tipo-divisor .slide-n{background:var(--orange);}
+  .slide-card.tipo-divisor .slide-card-body{color:#CBD8E6; padding-bottom:22px;}
+
+  .slide-card.tipo-capa{
+    background:linear-gradient(135deg, var(--navy), #123258 60%, var(--orange-dark));
+    text-align:center;
+  }
+  .slide-card.tipo-capa .slide-card-head{justify-content:center; background:transparent; border-bottom:none;}
+  .slide-card.tipo-capa .slide-card-head h4{color:#fff; font-size:1.4rem;}
+  .slide-card.tipo-capa .slide-card-body{color:#FFE3C4; text-align:center; padding-top:0;}
+
+  .slide-card.tipo-importante .slide-card-head{background:#FFF6E0;}
+  .slide-card.tipo-importante .slide-n{background:#B8860B;}
+  .slide-card.tipo-atencao .slide-card-head{background:#FBEAE7;}
+  .slide-card.tipo-atencao .slide-n{background:var(--warn);}
+  .slide-card.tipo-saibamais .slide-card-head{background:#E9F2F7;}
+  .slide-card.tipo-saibamais .slide-n{background:var(--teal);}
+  .slide-card.tipo-exemplo .slide-card-head{background:var(--orange-light);}
+  .slide-card.tipo-exemplo .slide-n{background:var(--orange);}
+
+  footer.rodape{
+    max-width:1240px; margin:0 auto; padding:10px 28px 50px;
+    color:var(--muted); font-size:.8rem; text-align:center;
+  }
+
+  @media (max-width:960px){
+    .shell{grid-template-columns:1fr; padding:18px 16px 60px;}
+    nav.toc{
+      position:sticky; top:var(--header-h); flex-direction:row; overflow-x:auto;
+      max-height:none; overflow-y:visible;
+      gap:6px; padding:10px; z-index:40;
+    }
+    nav.toc .toc-title{display:none;}
+    nav.toc a{white-space:nowrap; flex:0 0 auto;}
+    .top-inner{padding:16px 18px 12px;}
+    .search-row{padding:0 16px 14px;}
+    .tema-head{padding:20px;}
+    .tema-body{padding:6px 20px 20px;}
+    .qa-a-inner{padding-left:16px;}
+    section.tema{scroll-margin-top:calc(var(--header-h) + 58px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="site-header">
+  <div class="top-inner">
+    <div class="logo-itau" aria-label="Itaú">
+      <span>itaú</span>
+    </div>
+    <div class="top-text">
+      <h1 class="titulo-principal">Itaú Seguros - Seguro de Danos</h1>
+      <div class="subtitulo-principal">Multiplicador Interno</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span>Perguntas revisadas</span><b id="progresso-txt">0 / 0</b></div>
+      <div class="progress-bar"><div class="progress-fill" id="progresso-fill"></div></div>
+    </div>
+  </div>
+  <div class="search-row">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="busca" type="text" placeholder="Buscar por palavra-chave (ex.: rateio, POS, sub-rogação, VRD)…">
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="toc" id="toc"></nav>
+  <main id="conteudo"></main>
+</div>
+
+<footer class="rodape">
+  Material de estudo pessoal — organizado a partir do conteúdo do curso obrigatório de Seguro de Danos (Escola de Negócios e Seguros / Prof. Ildebrando Neres) para fins de certificação e atuação como multiplicador interno na Itaú Seguros PF.
+</footer>
+
+<script>
+// ===================== DADOS =====================
+const TEMAS = [
+{
+  id:'condicoes-contratuais', numero:'01',
+  titulo:'Condições Contratuais do Grupo Patrimonial',
+  resumo:'As cláusulas mínimas e obrigatórias que estruturam qualquer apólice de danos, da definição do objeto segurado à concorrência entre apólices.',
+  niveis:{
+    1:[
+      {q:'Como os seguros de danos são classificados e o que eles garantem?',
+       a:'São classificados como <b>Ramos Elementares</b> (diferentes do ramo de benefícios) e garantem perdas por danos ou responsabilidades decorrentes de riscos como incêndio, transporte, acidentes e roubo/furto, que afetam pessoas, coisas ou bens.'},
+      {q:'Quais são as principais cláusulas presentes nas condições contratuais do grupo patrimonial?',
+       a:'Objetivo do Seguro, Formas de Contratação, Âmbito Geográfico, Coberturas, Riscos Excluídos, Aceitação, Vigência e Renovação, Concorrência de Apólices, Franquias e POS, Pagamento do Prêmio, Indenização, Comunicação/Regulação/Liquidação de Sinistros, Reintegração, Perdas de Direitos, Rescisão/Cancelamento, além de foro, sub-rogação e beneficiários.'},
+      {q:'O que a Cláusula de Objetivo do Seguro define?',
+       a:'A <b>finalidade</b> do contrato e as <b>coberturas</b> definidas para o risco segurado.'},
+      {q:'O que a Cláusula de Coberturas deve mencionar obrigatoriamente?',
+       a:'Os tipos de bens segurados, os tipos de bens excluídos, os riscos cobertos e os riscos excluídos.'}
+    ],
+    2:[
+      {q:'Qual a diferença entre a Cláusula de Coberturas e a Cláusula de Riscos Excluídos?',
+       a:'A de <b>Coberturas</b> descreve, de forma ampla, bens e riscos incluídos e não incluídos; a de <b>Riscos Excluídos</b> detalha, de forma inequívoca, cada risco, evento ou condição que a seguradora decide excluir da apólice.'},
+      {q:'Em que momento o segurado deve informar a existência de outro seguro sobre o mesmo risco?',
+       a:'Tanto no momento da <b>contratação</b> quanto no momento do <b>sinistro</b>, conforme a Cláusula de Concorrência de Apólices e Bilhetes.'},
+      {q:'Qual a diferença entre reintegração facultativa e reintegração automática do LMI?',
+       a:'Na <b>facultativa</b>, o LMI é recomposto mediante endosso, podendo haver cobrança proporcional de prêmio; na <b>automática</b>, o LMI é reintegrado logo após a liquidação do sinistro, sem necessidade de endosso (Circular SUSEP 621/2021).'}
+    ],
+    3:[
+      {q:'Duas apólices cobrem o mesmo imóvel: Apólice A (LMI R$ 200.000, franquia R$ 10.000) e Apólice B (LMI R$ 100.000, sem franquia). O prejuízo apurado foi de R$ 35.000. Qual a indenização final de cada apólice?',
+       a:'Indenização ajustada: A = 35.000 − 10.000 = <b>25.000</b>; B = 35.000 − 0 = <b>35.000</b>. Soma = 60.000, maior que o prejuízo (35.000) → aplica-se rateio: A = (25.000 × 35.000) ÷ 60.000 = <b>R$ 14.583,33</b>; B = (35.000 × 35.000) ÷ 60.000 = <b>R$ 20.416,67</b>. Total pago = R$ 35.000,00.'},
+      {q:'Um segurado atrasa o pagamento da parcela única do prêmio além da data limite. O que a seguradora pode fazer, segundo a cláusula de falta de pagamento?',
+       a:'Pode <b>cancelar a apólice</b>, pois nos seguros de parcela única o não pagamento até a data limite autoriza o cancelamento (o mesmo vale para a 1ª parcela em prêmios fracionados).'},
+      {q:'Após um sinistro, a seguradora reintegra automaticamente o LMI da apólice. O segurado precisa assinar algum endosso para isso?',
+       a:'<b>Não.</b> Na reintegração automática, o LMI é recomposto logo após a liquidação do sinistro, sem necessidade de endosso — diferente da reintegração facultativa.'}
+    ],
+    4:[
+      {q:'Como explicar a cláusula de concorrência de apólices para um corretor, de forma simples?',
+       a:'"Se o cliente tem duas apólices cobrindo o mesmo risco, cada seguradora paga a parte proporcional ao prejuízo, nunca somando indenizações além do prejuízo real — e o cliente deve sempre avisar as duas seguradoras."'},
+      {q:'Como explicar, para um gerente de agência, por que a cláusula de riscos excluídos precisa ser clara?',
+       a:'"Porque é ela que evita dúvidas e disputas no momento do sinistro: a seguradora precisa dizer, sem ambiguidade, o que não está coberto, para o cliente contratar com segurança."'}
+    ]
+  }
+},
+{
+  id:'produto-seguro', numero:'02',
+  titulo:'O Produto de Seguro de Danos e seus Elementos',
+  resumo:'Como um produto de seguros de danos nasce, opera e é mantido: da concepção à precificação técnica.',
+  niveis:{
+    1:[
+      {q:'Quais são as três etapas de desenvolvimento de um produto de seguro?',
+       a:'<b>Concepção</b>, <b>Processos</b> e <b>Revisão e Manutenção</b>.'},
+      {q:'O que é definido na etapa de Concepção?',
+       a:'O público-alvo, os bens a garantir, os riscos cobertos e excluídos, as políticas de aceitação, a segmentação e a precificação.'},
+      {q:'Quais são os instrumentos de uma Política de Aceitação de Riscos?',
+       a:'Sistema de Cálculo, Guidelines (manuais de aceitação), Regimento de Alçada, Regras de Inspeção e outros meios.'},
+      {q:'Quais elementos compõem o prêmio na precificação de um seguro de danos?',
+       a:'Sinistros e despesas de sinistro (incluindo a reserva <b>IBNR</b>), despesas administrativas, despesas de angariação (comissionamento e campanhas) e lucro esperado.'}
+    ],
+    2:[
+      {q:'Qual a diferença entre a etapa de Concepção e a de Revisão e Manutenção?',
+       a:'A <b>Concepção</b> define o produto pela primeira vez (bens, riscos, aceitação, segmentação, precificação); a <b>Revisão e Manutenção</b> ajusta esses mesmos pontos ao longo do tempo, sem recriar o produto do zero.'},
+      {q:'Por que a segmentação evita o uso de taxas médias?',
+       a:'Porque identifica com precisão as características de cada risco (do bem, do segurado e da cobertura), permitindo um preço mais personalizado em vez de uma taxa única para riscos diferentes.'},
+      {q:'O que significa a reserva IBNR e por que ela entra na precificação?',
+       a:'IBNR (<i>incurred but not reported</i>) são sinistros que já ocorreram, mas ainda não foram avisados à seguradora; entram na precificação porque representam uma obrigação futura que precisa ser coberta pelo prêmio.'}
+    ],
+    3:[
+      {q:'Para um seguro residencial, quais critérios de segmentação normalmente definem a taxa?',
+       a:'Região (CEP), tipo de imóvel (casa/apartamento), tipo de utilização (habitual ou veraneio), se o condomínio é fechado e o tipo de construção (alvenaria ou não).'},
+      {q:'Para um seguro empresarial, cite três critérios de segmentação típicos.',
+       a:'Porte da empresa, natureza da atividade (industrial, comercial ou serviços) e tipo de proteção contra incêndio (extintores, hidrantes etc.).'},
+      {q:'Um produto está com sinistralidade alta e a seguradora decide revisar sua política de aceitação e sua tarifa. Essa ação pertence a qual etapa de desenvolvimento?',
+       a:'<b>Revisão e Manutenção</b>, pois envolve ajustes de precificação, segmentação e/ou aceitação de um produto já existente.'}
+    ],
+    4:[
+      {q:'Como explicar a um comercial por que o preço do seguro residencial muda conforme o CEP?',
+       a:'"O CEP indica o nível de risco da região — índices de roubo, enchente ou incêndio variam por bairro, então a segmentação ajusta o preço para refletir o risco real daquele endereço, e não uma média do país inteiro."'},
+      {q:'Como explicar a diferença entre "criar um produto" e "manter um produto" para alguém da área comercial?',
+       a:'"Criar é a Concepção: decidir o que o produto cobre e quanto custa pela primeira vez. Manter é a Revisão: ajustar preço, aceitação ou processo conforme o produto já vendido se comporta no mercado."'}
+    ]
+  }
+},
+{
+  id:'formas-contratacao', numero:'03',
+  titulo:'Formas de Contratação: Proporcionais e Não Proporcionais',
+  resumo:'Risco Total, Risco Relativo e Risco Absoluto — e o mecanismo de rateio que protege a seguradora contra a subestimação do valor em risco.',
+  niveis:{
+    1:[
+      {q:'Quais são as duas formas de contratação dos seguros de danos?',
+       a:'<b>Seguros Não Proporcionais</b> (Risco Absoluto) e <b>Seguros Proporcionais</b> (Risco Total e Risco Relativo).'},
+      {q:'O que caracteriza o Seguro a Risco Total?',
+       a:'O segurado indica apenas o <b>LMI</b> (Limite Máximo de Indenização) e não declara o valor em risco dos bens; se o LMI for menor que o Valor em Risco Apurado (VRA) no sinistro, aplica-se rateio.'},
+      {q:'O que caracteriza o Seguro a Risco Relativo?',
+       a:'O segurado declara na apólice o <b>Valor em Risco Declarado (VRD)</b>, que deve corresponder ao Valor em Risco Apurado (VRA) no sinistro para não haver rateio.'},
+      {q:'O que caracteriza o Seguro a Risco Absoluto?',
+       a:'A seguradora responde <b>integralmente</b> pelos prejuízos até o montante do LMI fixado na apólice, sem aplicação de rateio; é comum em coberturas básicas residenciais.'}
+    ],
+    2:[
+      {q:'Por que os seguros a Risco Total e a Risco Relativo são chamados de "proporcionais"?',
+       a:'Porque, havendo insuficiência do valor segurado em relação ao valor real do bem, segurado e segurador dividem o prejuízo proporcionalmente a essa insuficiência — o chamado <b>rateio</b>.'},
+      {q:'Qual a principal diferença prática entre Risco Total e Risco Relativo para o segurado?',
+       a:'No <b>Risco Total</b>, o segurado só informa o LMI; no <b>Risco Relativo</b>, o segurado precisa declarar o VRD na apólice, e esse valor é o que será comparado ao VRA no sinistro.'},
+      {q:'O que é o rateio parcial e para que ele serve?',
+       a:'É a redução da relação mínima exigida entre VRD e VRA para isentar o segurado de rateio (por exemplo, de 100% para 80%), atenuando os efeitos do rateio tradicional e compensando pequenas falhas no cálculo do valor de reposição.'}
+    ],
+    3:[
+      {q:'Risco Total — LMI = R$ 2.000.000, VRA = R$ 2.000.000, Prejuízo = R$ 500.000. Qual a indenização?',
+       a:'I = (LMI ÷ VRA) × P = (2.000.000 ÷ 2.000.000) × 500.000 = <b>R$ 500.000,00</b> (sem rateio, pois LMI ≥ VRA).'},
+      {q:'Risco Total — LMI = R$ 1.000.000, VRA = R$ 2.000.000, Prejuízo = R$ 500.000. Qual a indenização?',
+       a:'I = (1.000.000 ÷ 2.000.000) × 500.000 = <b>R$ 250.000,00</b> (houve rateio, pois LMI < VRA).'},
+      {q:'Risco Relativo — LMI = R$ 1.600.000, VRD = R$ 2.000.000, VRA = R$ 2.000.000, Prejuízo = R$ 500.000. Qual a indenização?',
+       a:'I = (VRD ÷ VRA) × P = (2.000.000 ÷ 2.000.000) × 500.000 = <b>R$ 500.000,00</b> (sem rateio, pois VRD ≥ VRA).'},
+      {q:'Risco Relativo — LMI = R$ 1.000.000, VRD = R$ 1.000.000, VRA = R$ 2.000.000, Prejuízo = R$ 500.000. Qual a indenização?',
+       a:'I = (1.000.000 ÷ 2.000.000) × 500.000 = <b>R$ 250.000,00</b> (houve rateio, pois VRD < VRA).'},
+      {q:'Rateio parcial de 80% — Prejuízo = R$ 50.000, VRD = R$ 120.000, VRA = R$ 150.000. Aplica-se rateio?',
+       a:'Relação VRD ÷ VRA = 120.000 ÷ 150.000 = <b>80%</b>. Como a relação não é inferior a 80%, <b>não</b> se aplica rateio; a indenização é igual ao prejuízo: R$ 50.000,00.'}
+    ],
+    4:[
+      {q:'Como explicar "rateio" para um cliente que nunca ouviu esse termo?',
+       a:'"Se o senhor segurou o imóvel por um valor menor do que ele realmente vale, em caso de sinistro a seguradora paga apenas a proporção equivalente ao que foi segurado — por isso é tão importante declarar o valor correto."'},
+      {q:'Como argumentar a favor do Risco Absoluto em vez do Risco Relativo, quando fizer sentido comercialmente?',
+       a:'"No Risco Absoluto não existe rateio: a seguradora paga o prejuízo até o limite contratado, sem exigir que o senhor declare o valor exato do bem — é mais simples e mais previsível."'}
+    ]
+  }
+},
+{
+  id:'grandes-riscos', numero:'04',
+  titulo:'Seguros de Grandes Riscos do Grupo Patrimonial',
+  resumo:'A liberdade negocial ampliada pela Resolução CNSP 407/2021 e as regras que ainda protegem o equilíbrio entre segurado e seguradora.',
+  niveis:{
+    1:[
+      {q:'Qual norma rege os Seguros de Danos para cobertura de Grandes Riscos?',
+       a:'A <b>Resolução CNSP nº 407</b>, de 29/03/2021.'},
+      {q:'Segundo essa resolução, como são estabelecidas as condições contratuais dos Grandes Riscos?',
+       a:'Mediante <b>acordo direto</b> entre segurado e seguradora, em um procedimento negocial amplamente flexível.'},
+      {q:'Quais são as regras gerais que orientam a elaboração desses contratos?',
+       a:'Liberdade negocial ampla, Boa Fé, Transparência e objetividade nas informações, Tratamento paritário entre as partes, Estímulo a soluções alternativas de controvérsias e Intervenção estatal subsidiária e excepcional.'},
+      {q:'Quais são as duas classificações específicas de riscos do grupo patrimonial?',
+       a:'<b>Riscos Nomeados</b> e <b>Riscos Operacionais</b>.'}
+    ],
+    2:[
+      {q:'Qual a diferença entre Riscos Nomeados e Riscos Operacionais?',
+       a:'Nos <b>Nomeados</b> há clara identificação dos riscos, permitindo enumerar as garantias oferecidas; nos <b>Operacionais</b>, a complexidade impede essa identificação, e a cobertura é estruturada na forma <b>all risks</b>, cobrindo qualquer evento, exceto os expressamente excluídos.'},
+      {q:'Por que a liberdade negocial ampla pode descaracterizar o contrato de Grandes Riscos como contrato de adesão?',
+       a:'Porque as condições passam a ser livremente negociadas entre as partes, e não impostas unilateralmente pela seguradora, o que rompe a lógica típica do contrato de adesão.'},
+      {q:'O que significa "intervenção estatal subsidiária e excepcional" nesse contexto?',
+       a:'Que o órgão regulador deixa de regular temas mais simples (como as próprias condições do seguro), atuando apenas de forma complementar e em situações excepcionais.'}
+    ],
+    3:[
+      {q:'Uma seguradora e um segurado corporativo negociam cláusulas específicas para um risco industrial complexo, incluindo cláusula de arbitragem. Isso está alinhado a quais regras da Resolução CNSP 407/2021?',
+       a:'À <b>Liberdade negocial ampla</b> e ao <b>Estímulo às soluções alternativas de controvérsias</b>.'},
+      {q:'Um risco é tão complexo que a seguradora não consegue enumerar cada risco coberto individualmente. Que tipo de cobertura tende a ser usada?',
+       a:'Cobertura de <b>riscos operacionais</b>, estruturada na forma <i>all risks</i> (cobre tudo, exceto o expressamente excluído).'}
+    ],
+    4:[
+      {q:'Como explicar Grandes Riscos para um cliente corporativo em uma frase?',
+       a:'"Para riscos grandes e complexos, as condições do seu seguro são construídas sob medida, negociadas diretamente entre a sua empresa e a seguradora, com mais liberdade do que em um seguro padronizado."'},
+      {q:'Como diferenciar riscos nomeados de all risks para um cliente, de forma simples?',
+       a:'"Riscos nomeados listam exatamente o que está coberto; all risks cobre tudo, exceto o que está explicitamente excluído na apólice."'}
+    ]
+  }
+},
+{
+  id:'sinistro-processos', numero:'05',
+  titulo:'O Sinistro e seus Processos',
+  resumo:'Do aviso do sinistro à liquidação: as três etapas que toda regulação de sinistro percorre, e o direito de sub-rogação da seguradora.',
+  niveis:{
+    1:[
+      {q:'Quais são as três etapas do processo de sinistro de bens?',
+       a:'<b>Apuração de Danos</b>, <b>Regulação</b> e <b>Liquidação</b>.'},
+      {q:'O que é verificado na etapa de Apuração de Danos?',
+       a:'A causa, a natureza e a extensão do sinistro (por exemplo, incêndio, roubo ou furto).'},
+      {q:'O que a seguradora verifica na etapa de Regulação?',
+       a:'A coerência entre as informações e o laudo de vistoria, o cumprimento de prazos e pagamento do prêmio, a previsão de cobertura na apólice e a viabilidade de ressarcimento contra terceiros responsáveis.'},
+      {q:'Quais atividades cabem à etapa de Liquidação?',
+       a:'Efetuar o pagamento ou encerrar o processo sem indenização, negociar eventuais salvados e tentar o ressarcimento contra os causadores do sinistro por meio da sub-rogação de direitos.'}
+    ],
+    2:[
+      {q:'Qual a diferença entre Regulação e Liquidação?',
+       a:'A <b>Regulação</b> decide <i>se</i> o sinistro está coberto e <i>quanto</i> deve ser indenizado; a <b>Liquidação</b> executa essa decisão, pagando (ou encerrando sem indenização) e cuidando de salvados e ressarcimento.'},
+      {q:'Cite três motivos pelos quais um sinistro pode ser encerrado sem indenização.',
+       a:'Ausência de cobertura expressa no contrato, prejuízo abaixo da franquia ou POS estabelecida, e fraude do segurado devidamente comprovada.'},
+      {q:'O que é a sub-rogação de direitos, segundo o art. 786 do Código Civil?',
+       a:'Ao pagar a indenização, o segurador se <b>sub-roga</b> (assume), nos limites do valor pago, nos direitos e ações que o segurado teria contra o autor do dano.'}
+    ],
+    3:[
+      {q:'Um sinistro foi causado pelo cônjuge do segurado, sem dolo comprovado. A seguradora pode exercer o direito de sub-rogação contra o cônjuge?',
+       a:'<b>Não.</b> Salvo dolo, o §1º do art. 786 do Código Civil afasta a sub-rogação quando o dano é causado pelo cônjuge, descendentes, ascendentes, consanguíneos ou afins do segurado.'},
+      {q:'Um segurado, após receber a indenização, assina um documento que renuncia ao direito de ação contra o causador do dano, prejudicando a seguradora. Esse ato é válido?',
+       a:'<b>Não.</b> O §2º do art. 786 do Código Civil torna ineficaz qualquer ato do segurado que diminua ou extinga, em prejuízo do segurador, os direitos de sub-rogação.'}
+    ],
+    4:[
+      {q:'Como explicar sub-rogação para um cliente que teve o carro batido por terceiro?',
+       a:'"A seguradora paga o conserto do seu carro e, depois, ela mesma cobra esse valor de quem causou o acidente — o senhor não precisa correr atrás disso."'},
+      {q:'Como explicar, de forma simples, por que um sinistro pode ser negado?',
+       a:'"Ou o que aconteceu não está coberto pela apólice, ou o valor do prejuízo é menor que a franquia/POS contratada, ou foi comprovada fraude do segurado."'}
+    ]
+  }
+},
+{
+  id:'variaveis-tecnicas', numero:'06',
+  titulo:'Variáveis Técnicas de Sinistro',
+  resumo:'Franquia, POS, salvados e a diferença entre Valor de Novo e Valor Atual na hora de calcular a indenização.',
+  niveis:{
+    1:[
+      {q:'O que são salvados?',
+       a:'Bens sinistrados que ainda têm <b>valor econômico</b> para qualquer uma das partes contratantes.'},
+      {q:'O que é franquia e qual seu objetivo?',
+       a:'É o valor previsto na apólice com o qual o segurado participa em caso de sinistro; seu objetivo é <b>eliminar o pagamento de sinistros de baixo valor</b>.'},
+      {q:'O que é a POS (Participação Obrigatória do Segurado)?',
+       a:'É semelhante à franquia dedutível, mas se aplica a <b>toda e qualquer</b> indenização por sinistro, inclusive na perda total do bem segurado.'},
+      {q:'Quais são as duas formas de apurar prejuízos em um sinistro?',
+       a:'Pelo <b>Valor de Novo (VN)</b> ou pelo <b>Valor Atual (VA)</b>.'},
+      {q:'Como se calcula o Valor Atual de um bem?',
+       a:'<b>Valor Atual (VA) = Valor de Novo (VN) − Depreciação.</b>'}
+    ],
+    2:[
+      {q:'Qual a diferença entre franquia e POS?',
+       a:'A <b>franquia</b> normalmente é um valor fixo (ou mínimo) que exclui sinistros pequenos; a <b>POS</b> é um percentual aplicado a toda indenização, inclusive na perda total, funcionando como uma franquia dedutível mais abrangente.'},
+      {q:'Que tipos de bens sofrem depreciação e quais não sofrem?',
+       a:'Bens de <b>uso</b> (máquinas, veículos, móveis, imóveis, instalações) sofrem depreciação; bens de <b>consumo</b> (matérias-primas e mercadorias) não sofrem depreciação.'},
+      {q:'O que a Circular SUSEP nº 621/2021 exige das seguradoras quanto à depreciação?',
+       a:'Que fixem, em suas condições contratuais, os <b>parâmetros de depreciação</b> aplicados aos bens segurados (art. 40, §2º).'}
+    ],
+    3:[
+      {q:'POS de 10% da indenização, com mínimo de R$ 500,00. Se a indenização for R$ 80.000,00, qual o valor final pago?',
+       a:'POS = 10% de 80.000 = R$ 8.000,00 (maior que o mínimo, prevalece). Indenização final = 80.000 − 8.000 = <b>R$ 72.000,00</b>.'},
+      {q:'Mesma POS (10%, mínimo R$ 500,00). Se a indenização for R$ 4.000,00, qual o valor final pago?',
+       a:'POS = 10% de 4.000 = R$ 400,00, mas como é menor que o mínimo de R$ 500,00, usa-se R$ 500,00. Indenização final = 4.000 − 500 = <b>R$ 3.500,00</b>.'},
+      {q:'Mesma POS. Se a indenização for R$ 400,00, o que ocorre?',
+       a:'<b>Não há indenização</b>, pois o prejuízo (R$ 400,00) é inferior ao valor mínimo da POS (R$ 500,00).'},
+      {q:'Um computador de 2 anos de uso, Valor de Novo R$ 4.000,00, depreciação estimada em 30%. Comprovada a reposição do bem, qual a indenização final?',
+       a:'VA = 4.000 − 1.200 (30%) = R$ 2.800,00. Como a Depreciação (1.200) é menor que o VA (2.800), o reembolso é integral: Indenização final = VA + DP = 2.800 + 1.200 = <b>R$ 4.000,00</b> (equivale ao valor de novo).'},
+      {q:'O mesmo computador, agora com 5 anos de uso e depreciação estimada em 75%. Comprovada a reposição, qual a indenização final?',
+       a:'VA = 4.000 − 3.000 (75%) = R$ 1.000,00. Como a Depreciação (3.000) é maior que o VA (1.000), o reembolso fica limitado ao VA: Indenização final = VA + DP limitada ao VA = 1.000 + 1.000 = <b>R$ 2.000,00</b> (não atinge o valor de novo).'}
+    ],
+    4:[
+      {q:'Como explicar franquia e POS para um cliente, na mesma conversa?',
+       a:'"A franquia é um valor fixo que fica por sua conta em sinistros pequenos. A POS é parecida, mas calculada como um percentual da indenização, e vale até em caso de perda total do bem."'},
+      {q:'Como explicar por que a indenização de um bem usado pode ser menor que o valor de um bem novo?',
+       a:'"Porque o seguro paga pelo Valor Atual do bem, que já desconta o desgaste pelo uso — mas se o senhor comprovar que repôs o bem, parte (ou todo) esse desconto pode ser devolvido, respeitando o limite de duas vezes o Valor Atual."'}
+    ]
+  }
+}
+];
+
+const FORMULAS = [
+  {
+    titulo:'Seguro a Risco Total',
+    formula:'I = (LMI ÷ VRA) × P',
+    vars:'LMI = Limite Máximo de Indenização · VRA = Valor em Risco Apurado no sinistro · P = Prejuízo apurado · I = Indenização',
+    regra:'LMI ≥ VRA → não se aplica rateio · LMI < VRA → aplica-se rateio'
+  },
+  {
+    titulo:'Seguro a Risco Relativo',
+    formula:'I = (VRD ÷ VRA) × P',
+    vars:'VRD = Valor em Risco Declarado na apólice (substitui o LMI na fórmula)',
+    regra:'VRD ≥ VRA → não se aplica rateio · VRD < VRA → aplica-se rateio'
+  },
+  {
+    titulo:'Rateio Parcial',
+    formula:'Aplica-se se (VRD ÷ VRA) < limite mínimo',
+    vars:'Limite mínimo definido em contrato (ex.: 80%, no lugar dos 100% tradicionais)',
+    regra:'Reduz o efeito do rateio tradicional e compensa pequenas falhas na declaração do valor de reposição'
+  },
+  {
+    titulo:'Concorrência de Apólices',
+    formula:'I(apólice) = (I ajustada × Prejuízo total) ÷ Σ I ajustadas',
+    vars:'I ajustada = Prejuízo − Franquia (por apólice) · aplica-se somente se Σ I ajustadas > Prejuízo total',
+    regra:'Se Σ I ajustadas ≤ Prejuízo total → cada apólice paga sua indenização ajustada integral'
+  },
+  {
+    titulo:'POS — Participação Obrigatória do Segurado',
+    formula:'POS = maior valor entre (% contratual × Indenização) e o mínimo contratual',
+    vars:'Indenização final = Indenização − POS',
+    regra:'Aplica-se a toda indenização, inclusive em perda total'
+  },
+  {
+    titulo:'Valor Atual × Valor de Novo',
+    formula:'VA = VN − Depreciação',
+    vars:'Reembolso da depreciação exige comprovação de reposição do bem, dentro do prazo da apólice',
+    regra:'Indenização final ≤ 2 × VA (limite máximo de reembolso da depreciação)'
+  }
+];
+
+const SIMULADO = [
+  {q:'Os seguros de danos pertencem a que grupo de ramos?', a:'<b>Ramos Elementares.</b>'},
+  {q:'Em uma concorrência de apólices, o que ocorre se a soma das indenizações ajustadas for igual ou inferior ao prejuízo total?', a:'Cada seguradora participa com sua respectiva indenização ajustada, sem necessidade de rateio proporcional adicional.'},
+  {q:'Quais as três etapas de desenvolvimento de um produto de seguro?', a:'<b>Concepção</b>, <b>Processos</b> e <b>Revisão e Manutenção</b>.'},
+  {q:'O que é a reserva IBNR?', a:'Sinistros já ocorridos, mas ainda não avisados à seguradora — uma provisão considerada na precificação.'},
+  {q:'No Seguro a Risco Total, o que o segurado precisa declarar na apólice?', a:'Apenas o <b>LMI</b>; não precisa declarar o Valor em Risco do bem.'},
+  {q:'No Seguro a Risco Relativo, qual valor deve corresponder ao VRA para não haver rateio?', a:'O <b>VRD</b> (Valor em Risco Declarado).'},
+  {q:'Risco Relativo: LMI = R$ 1.000.000, VRD = R$ 1.000.000, VRA = R$ 2.000.000, Prejuízo = R$ 500.000. Há rateio? Qual a indenização?', a:'Sim, há rateio (VRD < VRA). Indenização = (1.000.000 ÷ 2.000.000) × 500.000 = <b>R$ 250.000,00</b>.'},
+  {q:'O que caracteriza o Seguro a Risco Absoluto?', a:'A seguradora indeniza integralmente o prejuízo até o LMI, <b>sem</b> aplicação de rateio.'},
+  {q:'Qual resolução rege os Seguros de Grandes Riscos e qual seu principal efeito?', a:'<b>Resolução CNSP 407/2021</b>; amplia a liberdade negocial entre segurado e seguradora, podendo descaracterizar o contrato como de adesão.'},
+  {q:'Diferencie riscos nomeados de riscos operacionais.', a:'<b>Nomeados</b> enumeram claramente cada risco coberto; <b>operacionais</b> usam cobertura all risks, cobrindo tudo exceto o expressamente excluído.'},
+  {q:'Quais as três etapas do processo de sinistro de bens?', a:'<b>Apuração de Danos</b>, <b>Regulação</b> e <b>Liquidação</b>.'},
+  {q:'Segundo o Código Civil, quando a sub-rogação da seguradora NÃO se aplica?', a:'Quando o dano é causado pelo cônjuge, descendentes, ascendentes, consanguíneos ou afins do segurado, salvo dolo (art. 786, §1º).'},
+  {q:'Qual a diferença entre franquia e POS?', a:'A franquia costuma ser um valor fixo (ou mínimo) para excluir sinistros pequenos; a POS é um percentual aplicado a toda indenização, inclusive perda total.'},
+  {q:'POS de 10%, mínimo R$ 500. Indenização de R$ 4.000,00. Qual o valor final?', a:'POS = 10% de 4.000 = 400, mas prevalece o mínimo de 500. Indenização final = 4.000 − 500 = <b>R$ 3.500,00</b>.'},
+  {q:'Como se calcula o Valor Atual de um bem?', a:'<b>VA = Valor de Novo − Depreciação.</b>'},
+  {q:'Bens de consumo, como matérias-primas, sofrem depreciação?', a:'<b>Não</b>; apenas bens de uso (máquinas, veículos, imóveis etc.) sofrem depreciação.'},
+  {q:'Qual o limite máximo que a indenização pode atingir quando há reembolso de depreciação comprovando a reposição do bem?', a:'A indenização final fica limitada a, no máximo, <b>duas vezes o Valor Atual (VA)</b> do bem.'},
+  {q:'Cite dois exemplos de motivos que encerram um sinistro sem indenização.', a:'Ausência de cobertura expressa no contrato e prejuízo abaixo da franquia/POS (ou fraude comprovada).'}
+];
+
+const NIVEL_NOMES = {1:'Nível 1 · Memorização', 2:'Nível 2 · Compreensão', 3:'Nível 3 · Aplicação Prática', 4:'Nível 4 · Revisão para Multiplicador'};
+
+// ===================== APRESENTAÇÃO NA ÍNTEGRA (slides originais) =====================
+const SLIDES = [
+{tipo:'capa', titulo:'Seguros de Danos', corpo:'<p>Professor: <b>Ildebrando Neres</b> — Escola de Negócios e Seguros (ENS).</p>'},
+{tipo:'conteudo', titulo:'Considerações Iniciais', corpo:'<p>Os seguros de danos estão classificados como <b>Ramos Elementares</b>, diferenciando-se do ramo de benefícios.</p><p>Visam garantir perdas por <b>danos</b> ou <b>responsabilidades</b> provenientes de riscos de incêndio, transporte, acidentes, roubos/furtos e outros eventos que possam ocorrer e afetar pessoas, coisas ou bens.</p><p>Apesar da sua importância e relevância, ainda são produtos com baixa participação no mercado, principalmente quando comparado com outros países.</p>'},
+{tipo:'divisor', titulo:'1 — Condições Contratuais do Grupo Patrimonial', corpo:''},
+{tipo:'conteudo', titulo:'Elementos mínimos e obrigatórios nas condições contratuais', corpo:'<p>Diagrama de cláusulas das condições contratuais:</p><ul><li>Definições</li><li>Formas de Contratação</li><li>Âmbito Geográfico</li><li>Coberturas</li><li>Riscos Excluídos</li><li>Aceitação</li><li>Vigência e Renovação</li><li>Concorrência de Apólices</li><li>Franquias e POS</li><li>Pagamentos do Prêmio</li><li>Indenização</li><li>Comunicação, Regulação e Liquidação de Sinistros</li><li>Reintegração</li><li>Perdas de Direitos</li><li>Rescisão e Cancelamento</li><li>Outras: Foro, Sub-rogação, Beneficiários</li></ul>'},
+{tipo:'conteudo', titulo:'Elementos mínimos e obrigatórios — Objetivo, Contratação e Âmbito', corpo:'<ul><li><b>Cláusula de Objetivo do Seguro:</b> Finalidade e coberturas definidas.</li><li><b>Cláusula de Formas de Contratação:</b> Seguro a Risco Total, Seguro a Risco Relativo e Seguro a Risco Absoluto.</li><li><b>Cláusula de Âmbito Geográfico:</b> Define a abrangência territorial da cobertura contratada.</li></ul>'},
+{tipo:'conteudo', titulo:'Elementos mínimos e obrigatórios — Coberturas e Riscos Excluídos', corpo:'<p><b>Cláusulas de Coberturas:</b> Define de forma clara as coberturas referentes ao seguro contratado, mencionando:</p><ul><li>Tipos de bens segurados.</li><li>Tipos de bens excluídos ou não compreendidos no seguro.</li><li>Riscos cobertos.</li><li>Riscos excluídos.</li></ul><p><b>Cláusula de Riscos Excluídos:</b> A seguradora define e apresenta de forma inequívoca cada risco, evento ou condição que pretende excluir da cobertura do seguro.</p>'},
+{tipo:'conteudo', titulo:'Elementos mínimos e obrigatórios — Concorrência de Apólices e Bilhetes', corpo:'<p>Nesta cláusula são informados os critérios a serem adotados em caso de sinistro coberto por <b>mais de uma seguradora</b>. O segurado precisa informar a existência de outro seguro para o mesmo risco, seja no momento da contratação ou no momento do sinistro.</p><p>Cada seguradora apura o prejuízo individual da cobertura, ajusta o valor descontando franquias, P.O.S., L.M.I., entre outros, e obtém-se a somatória de todas as indenizações.</p><ul><li>1 — Se o somatório for igual ou inferior ao prejuízo total, cada uma participará com a respectiva indenização.</li><li>2 — Se o somatório for maior que o prejuízo total, cada seguradora participará da indenização com o percentual do prejuízo, com o objetivo de apenas cobrir o prejuízo apurado.</li></ul>'},
+{tipo:'exemplo', titulo:'Concorrência de Apólices — Exemplo Prático (dados)', corpo:'<p><b>I. Dados das Apólices:</b></p><ul><li>Apólice "A": LMI = R$ 200.000,00 · Franquia = R$ 10.000,00</li><li>Apólice "B": LMI = R$ 100.000,00 · Contratado sem franquia</li></ul><p><b>II. Sinistro:</b> Prejuízo apurado = R$ 35.000,00</p>'},
+{tipo:'exemplo', titulo:'Concorrência de Apólices — Exemplo Prático (cálculo)', corpo:'<p><b>III. Cálculo das Indenizações Ajustadas</b> (Indenização Ajustada = Prejuízo − Franquia):</p><ul><li>Apólice "A": 35.000 − 10.000 = R$ 25.000,00</li><li>Apólice "B": 35.000 − 0 = R$ 35.000,00</li></ul><p><b>IV. Cálculo da Indenização Total</b> (Apólice "A" + Apólice "B"): 25.000 + 35.000 = R$ 60.000,00</p>'},
+{tipo:'exemplo', titulo:'Concorrência de Apólices — Recálculo Proporcional (rateio)', corpo:'<p>Como a soma das indenizações individuais (R$ 60.000,00) é superior ao prejuízo apurado (R$ 35.000,00), a responsabilidade de cada apólice é recalculada:</p><div class="form">Apólice A = (25.000 × 35.000) ÷ 60.000 = R$ 14.583,33</div><div class="form">Apólice B = (35.000 × 35.000) ÷ 60.000 = R$ 20.416,67</div><p>Indenização Total: 14.583,33 + 20.416,67 = <b>R$ 35.000,00</b></p>'},
+{tipo:'conteudo', titulo:'Elementos mínimos e obrigatórios — Pagamento e Reintegração', corpo:'<p><b>Falta de Pagamento de Prêmios:</b> Providências a serem adotadas no caso de falta de pagamento. Cancelamento da apólice: nos seguros de parcela única, quando não ocorre o pagamento na respectiva data limite; ou nos seguros com prêmio fracionado, quando não ocorre o pagamento da 1ª parcela na data limite.</p><p><b>Cláusula de Reintegração:</b> Especifica se o limite máximo de garantia poderá ser reintegrado quando da ocorrência do sinistro. Segundo a Circular nº 621/2021, a reintegração poderá ser <b>facultativa</b> (mediante endosso e eventual cobrança proporcional de prêmio) ou <b>automática</b> (reintegrando o LMI logo após a liquidação do sinistro).</p>'},
+{tipo:'divisor', titulo:'2 — O Produto de Seguro de Danos e seus Elementos', corpo:''},
+{tipo:'conteudo', titulo:'Etapas de Desenvolvimento', corpo:'<ul><li><b>Concepção:</b> Os produtos são concebidos para atender um determinado público-alvo (clientes potenciais). Nesse momento são definidos pontos fundamentais: bens a garantir, riscos cobertos e excluídos, políticas de aceitação, segmentação e precificação.</li><li><b>Processos:</b> São ferramentas e rotinas que otimizam a operação do produto em todos os seus processos, o que inclui cotação, emissão, inspeção, aceitação, remuneração, sinistros, entre outros.</li><li><b>Revisão e manutenção:</b> São manutenções que podem atingir todos os pontos da concepção dos produtos, abrangendo ajustes de precificação, segmentação, aceitação, processos ou sistemas.</li></ul>'},
+{tipo:'conteudo', titulo:'Elementos de um Produto de Seguro — Política de Aceitação de Riscos', corpo:'<p>Os instrumentos ou meios de aplicação de uma política de aceitação são:</p><ul><li>Sistema de Cálculo.</li><li>Guidelines (manuais de aceitação do produto).</li><li>Regimento de alçada.</li><li>Regras de inspeção.</li><li>Outros meios.</li></ul>'},
+{tipo:'conteudo', titulo:'Elementos de um Produto de Seguro — Segmentação', corpo:'<p>Todo produto de ramos elementares prevê algum tipo de segmentação em sua tarifa (critérios tarifários) que diferenciará a taxa a ser aplicada em função das características do bem, do segurado e da cobertura oferecida.</p><p>Uma correta segmentação evita o uso de taxas médias para riscos de características diferentes, pois identificar exatamente cada risco permite ajustar o preço da forma mais personalizada possível.</p>'},
+{tipo:'conteudo', titulo:'Exemplos de Segmentação em Função do Tipo de Produto', corpo:'<p><b>Seguro Residencial:</b> Região (CEP) · Tipo de imóvel (casa/apartamento) · Tipo de utilização (habitual/veraneio) · Condomínio fechado ou não · Tipo de construção (alvenaria ou não) · Outras.</p><p><b>Seguro Empresarial:</b> Porte da empresa · Região (CEP) · Natureza da atividade (industrial, comercial, serviços) · Atividade específica · Tipo de construção · Proteção contra incêndio · Proteção contra roubo · Outras.</p><p><b>Seguro de Condomínio:</b> Tipo de condomínio (residencial, comercial, misto) · Região (CEP) · Número de pavimentos · Tipo de construção · Proteção contra incêndio · Proteção contra roubo · Número de vagas de garagem · Outras.</p>'},
+{tipo:'conteudo', titulo:'Elementos de um Produto de Seguro — Precificação', corpo:'<p>O objetivo básico da precificação é desenvolver taxas de seguro que cubram os sinistros e suas despesas. O prêmio deve ser calibrado para abranger:</p><ul><li><b>Sinistros e despesas de sinistro:</b> sinistros pagos, pendentes de pagamento e aqueles já ocorridos, mas ainda não avisados à seguradora (reserva <b>IBNR</b> — incurred but not reported).</li><li><b>Despesas administrativas das seguradoras:</b> custos de processamento, equipamentos, estrutura, pessoal etc.</li><li><b>Despesas de angariação:</b> comissionamento ou pró-labores pagos e campanhas comerciais de remuneração.</li><li><b>Lucro:</b> a remuneração esperada pela seguradora e acionistas oriunda diretamente do produto.</li></ul>'},
+{tipo:'saibamais', titulo:'Saiba mais — Precificação', corpo:'<p>O ato de precificar um produto de seguro é um processo prospectivo em que, avaliando resultados do passado, projeta-se um preço a ser praticado a partir de técnicas atuariais e estatísticas, tudo associado a um certo grau de incerteza. O desafio é, ao utilizar essas técnicas, prospectar de forma mais assertiva com base nos dados estatísticos disponíveis que permitam atingir os resultados desejados.</p>'},
+{tipo:'divisor', titulo:'3 — Formas de Contratação dos Seguros de Danos', corpo:''},
+{tipo:'conteudo', titulo:'Seguros Proporcionais e Não Proporcionais', corpo:'<p>Existem duas formas de contratação dos seguros de danos:</p><ul><li><b>Seguros Não Proporcionais</b> — Risco Absoluto</li><li><b>Seguros Proporcionais</b> — Risco Total e Risco Relativo</li></ul><p>Os Seguros Proporcionais recebem essa denominação porque estabelecem que, em determinados casos de sinistros em que haja insuficiência de importância segurada ou mau dimensionamento de valor em risco informado, segurado e segurador participam, proporcionalmente, dos prejuízos — conhecido como <b>rateio</b>.</p>'},
+{tipo:'importante', titulo:'Importante — Rateio', corpo:'<p>O rateio pode ser aplicado na forma de contratação proporcional e resulta na participação proporcional do segurado na indenização final, conforme o dimensionamento do seguro contratado, no que diz respeito aos valores em risco dos bens segurados.</p>'},
+{tipo:'conteudo', titulo:'Seguros Proporcionais: Seguro a Risco Total', corpo:'<p>É aquele em que, ao ser constatada a insuficiência do seguro — ou seja, quando o LMI é menor do que o valor do bem na data do sinistro (Valor em Risco Apurado – VRA) — o segurado participa dos prejuízos na mesma proporção dessa insuficiência, por meio do dispositivo contratual denominado <b>cláusula de rateio</b>.</p><div class="form">I = (LMI ÷ VRA) × P</div><p>Onde: LMI = Limite Máximo de Indenização · VRA = Valor Risco Apurado (no sinistro) · P = Prejuízo · I = Indenização.</p>'},
+{tipo:'exemplo', titulo:'Seguro a Risco Total — Exemplo sem rateio', corpo:'<p>Aplicação Prática 1: LMI = R$ 2.000.000,00 · VRA = R$ 2.000.000,00 · Prejuízo = R$ 500.000,00</p><div class="form">I = (2.000.000 ÷ 2.000.000) × 500.000 = R$ 500.000,00</div><p>Indenização final = <b>R$ 500.000,00 (sem rateio)</b>.</p>'},
+{tipo:'exemplo', titulo:'Seguro a Risco Total — Exemplo com rateio', corpo:'<p>Aplicação Prática 2: LMI = R$ 1.000.000,00 · VRA = R$ 2.000.000,00 · Prejuízo = R$ 500.000,00</p><div class="form">I = (1.000.000 ÷ 2.000.000) × 500.000 = R$ 250.000,00</div><p>Indenização final = <b>R$ 250.000,00 (houve rateio)</b>.</p>'},
+{tipo:'conteudo', titulo:'Conclusão do Seguro a Risco Total', corpo:'<p><b>Determinação do LMI:</b> para evitar o possível rateio, o segurado deverá calcular, no momento da contratação, o valor real dos bens expostos ao risco. Nos seguros a Risco Total, o segurado não precisa declarar o Valor em Risco de seus bens, apenas indicar o respectivo LMI.</p><p><b>Determinação do VRA:</b> no momento do sinistro, a seguradora apura o Valor em Risco Apurado (VRA). Se o VRA for superior ao LMI, o segurado participa dos prejuízos; na situação inversa ou de igualdade, não há rateio.</p><p><b>Se LMI ≥ VRA → não se aplica rateio. Se LMI < VRA → aplica-se o rateio.</b></p>'},
+{tipo:'conteudo', titulo:'Seguros Proporcionais: Seguro a Risco Relativo', corpo:'<p>Nos seguros a Risco Total, o segurado deve levantar o valor de reposição dos bens para nortear a fixação do LMI. Já nos seguros a <b>Risco Relativo</b>, esse mesmo valor de reposição deve, obrigatoriamente, fazer parte da apólice e é identificado como <b>Valor em Risco Declarado (VRD)</b>. Tanto o LMI quanto o VRD fazem parte obrigatoriamente da apólice.</p><p>O VRD (declarado na contratação) deve corresponder ao VRA para não haver rateio.</p>'},
+{tipo:'importante', titulo:'Importante — Fórmula do Risco Relativo', corpo:'<div class="form">I = (VRD ÷ VRA) × P</div><p>Onde: VRD = Valor em Risco Declarado (na apólice) · VRA = Valor em Risco Apurado (no sinistro) · P = Prejuízo · I = Indenização.</p>'},
+{tipo:'exemplo', titulo:'Seguro a Risco Relativo — Exemplo sem rateio', corpo:'<p>Aplicação Prática 3: LMI = R$ 1.600.000,00 · VRD = R$ 2.000.000,00 · VRA = R$ 2.000.000,00 · Prejuízo = R$ 500.000,00</p><div class="form">I = (2.000.000 ÷ 2.000.000) × 500.000 = R$ 500.000,00</div><p>Indenização final = <b>R$ 500.000,00 (sem rateio)</b>.</p>'},
+{tipo:'exemplo', titulo:'Seguro a Risco Relativo — Exemplo com rateio', corpo:'<p>Aplicação Prática 4: LMI = R$ 1.000.000,00 · VRD = R$ 1.000.000,00 · VRA = R$ 2.000.000,00 · Prejuízo = R$ 500.000,00</p><div class="form">I = (1.000.000 ÷ 2.000.000) × 500.000 = R$ 250.000,00</div><p>Indenização final = <b>R$ 250.000,00 (houve rateio)</b>.</p>'},
+{tipo:'conteudo', titulo:'Conclusão do Seguro a Risco Relativo', corpo:'<p><b>Se VRD ≥ VRA → não se aplica rateio. Se VRD < VRA → aplica-se o rateio.</b></p><p>Diante desse quadro, em que o VRD deve corresponder a, pelo menos, 100% do VRA para que o segurado fique isento de rateio, resta o questionamento: o mercado pode oferecer ao segurado certa flexibilidade no momento de estipular o VRD de seu seguro? A resposta é sim — e para entender melhor, é preciso abordar o critério de <b>Rateio Parcial</b>.</p>'},
+{tipo:'conteudo', titulo:'Rateio Parcial', corpo:'<p>O rateio parcial implica na redução da relação mínima prevista entre o VRD e o VRA do seguro que isenta o segurado de rateio no momento do cálculo de sua indenização, reduzindo essa relação, por exemplo, de 100% para 80%.</p><div class="form">1. VRD ÷ VRA ≥ 80% → não se aplica rateio</div><div class="form">2. VRD ÷ VRA &lt; 80% → o rateio será aplicado</div><p>Na prática, essa variação serve para atenuar os efeitos da aplicação do rateio tradicional, bem como para compensar uma possível falha no cálculo do valor de reposição dos bens efetuado pelo segurado.</p>'},
+{tipo:'exemplo', titulo:'Rateio Parcial — Exemplo sem rateio', corpo:'<p>Exemplo 1: Prejuízo = R$ 50.000,00 · LMI = R$ 100.000,00 · VRD = R$ 120.000,00 · VRA = R$ 150.000,00</p><div class="form">Relação VRD ÷ VRA = 120.000 ÷ 150.000 = 0,8 ou 80%</div><p>Como o VRD não foi inferior a 80% do VRA, o rateio não será aplicado e a indenização será igual ao prejuízo (<b>R$ 50.000,00</b>).</p>'},
+{tipo:'exemplo', titulo:'Rateio Parcial — Exemplo com rateio', corpo:'<p>Exemplo 2: mesmos dados, porém VRD = R$ 100.000,00</p><div class="form">Relação VRD ÷ VRA = 100.000 ÷ 150.000 = 0,6666 ou 66,66%</div><p>Como o VRD se mostrou inferior a 80% do VRA, o rateio será aplicado:</p><div class="form">Indenização = (100.000 ÷ 150.000) × 50.000 = R$ 33.330,00</div>'},
+{tipo:'conteudo', titulo:'Seguros Não Proporcionais: Seguro a Risco Absoluto', corpo:'<p>Os Seguros Não Proporcionais, também denominados Seguros a Risco Absoluto, são aqueles em que a seguradora responde integralmente pelos prejuízos até o montante do LMI fixado na apólice.</p><p>Essa forma de contratação é bastante utilizada nas coberturas básicas dos seguros residenciais, podendo também ser usada em seguros empresariais. Boa parte do mercado utiliza o valor em risco para determinar se a indenização será apurada como risco absoluto ou risco relativo.</p>'},
+{tipo:'divisor', titulo:'4 — Seguros de Grandes Riscos do Grupo Patrimonial', corpo:''},
+{tipo:'conteudo', titulo:'Princípios Gerais', corpo:'<p>A partir das normas estabelecidas pela <b>Resolução CNSP 407</b>, de 29/03/2021, as regras que regem os Seguros de Danos para cobertura de Grandes Riscos passam a ser estabelecidas mediante acordo entre segurado e seguradora.</p><p>Estamos diante de um procedimento negocial extremamente flexível sob o ponto de vista do estabelecimento de contratos de seguro entre segurado e seguradora. A partir do conceito de liberdade negocial ampla, é possível <b>descaracterizar</b> o contrato de seguros de grandes riscos como um contrato de adesão.</p>'},
+{tipo:'conteudo', titulo:'Regras para Desenvolvimento das Condições Contratuais (I)', corpo:'<p>A elaboração e comercialização de contratos de seguros de danos para cobertura de grandes riscos devem respeitar, entre outras, as seguintes regras definidas pela Resolução CNSP 407/2021:</p><ul><li><b>Liberdade negocial ampla:</b> estimulando a criatividade para a definição dos termos e condições, trazendo coberturas já utilizadas no mercado externo.</li><li><b>Boa Fé:</b> conceito de honestidade nas informações.</li><li><b>Transparência e objetividade nas informações:</b> uso de termos mais objetivos para explicar as cláusulas dos contratos de seguros.</li></ul>'},
+{tipo:'conteudo', titulo:'Regras para Desenvolvimento das Condições Contratuais (II)', corpo:'<ul><li><b>Tratamento paritário entre as partes contratantes:</b> também conhecido como princípio da igualdade, assegura, em situações de litígio, a inexistência de supremacia de uma parte sobre a outra, já que as condições passam a ser livremente negociadas e acordadas.</li><li><b>Estímulo às soluções alternativas de controvérsias:</b> estimular as cláusulas de arbitragem, trazendo especialistas para dirimir dúvidas e evitar a judicialização do caso.</li><li><b>Intervenção estatal subsidiária e excepcional na formatação dos produtos:</b> com a liberdade negocial mais ampla, o órgão regulador deixa de regular temas mais simples, como as condições do seguro.</li></ul><p>As regras do CNSP ainda estabelecem que as condições contratuais devem ser negociadas entre as partes, e qualquer alteração só pode ser realizada mediante concordância expressa das partes contratantes.</p>'},
+{tipo:'conteudo', titulo:'Classificações Específicas para os Seguros do Grupo Patrimonial', corpo:'<ul><li><b>Riscos nomeados:</b> aqueles nos quais há clara identificação dos riscos, possibilitando a enumeração das garantias oferecidas.</li><li><b>Riscos operacionais:</b> aqueles nos quais a complexidade dos riscos inviabiliza sua identificação. Ocorre a estipulação de cobertura de danos patrimoniais, estruturada na forma <b>all risks</b>, garantindo cobertura para quaisquer eventos, com exceção dos riscos expressamente excluídos.</li></ul>'},
+{tipo:'divisor', titulo:'5 — O Sinistro e seus Processos', corpo:''},
+{tipo:'conteudo', titulo:'Etapas do Processo de Sinistro de Bens (I)', corpo:'<ol><li><b>Apuração de Danos</b> — Consiste basicamente no levantamento de causa, natureza e extensão do sinistro (ex.: incêndio, roubo, furto em uma residência).</li><li><b>Regulação</b> — Verificar se o sinistro está ou não coberto; constatar, em caso de indenização, quem será o beneficiário e qual o valor a ser indenizado. Nessa etapa a seguradora verifica: a coerência entre as informações e o laudo de vistoria; o cumprimento dos prazos previstos no contrato e o pagamento do prêmio; a previsão da cobertura, observando as condições/garantias da apólice; a viabilidade de ressarcimento contra terceiros responsáveis pelo sinistro, entre outros.</li></ol>'},
+{tipo:'importante', titulo:'Importante — Encerramento sem indenização', corpo:'<p>Um sinistro pode ser encerrado sem indenização por diversos motivos, como, por exemplo, se ficar demonstrado que não há cobertura expressa pelo contrato, que os prejuízos estão abaixo da franquia ou POS estabelecida na apólice, ou em caso de fraude do segurado devidamente comprovada pela seguradora.</p>'},
+{tipo:'conteudo', titulo:'Etapas do Processo de Sinistro de Bens (II) — Liquidação', corpo:'<p><b>3. Liquidação</b> — Etapa final do processo, cabendo à seguradora providenciar as seguintes atividades:</p><ul><li>Efetuar o pagamento ou encerrar o processo sem indenização.</li><li>Negociar eventuais salvados.</li><li>Tentar o ressarcimento contra os causadores do sinistro (por meio da sub-rogação de direitos).</li></ul>'},
+{tipo:'atencao', titulo:'Atenção — Sub-rogação (Código Civil, Art. 786)', corpo:'<p>A sub-rogação está prevista no Código Civil Brasileiro:</p><p><i>Art. 786 — Paga a indenização, o segurador sub-roga-se, nos limites do valor respectivo, nos direitos e ações que competirem ao segurado contra o autor do dano.</i></p><p><i>§ 1º Salvo dolo, a sub-rogação não tem lugar se o dano foi causado pelo cônjuge do segurado, seus descendentes ou ascendentes, consanguíneos ou afins.</i></p><p><i>§ 2º É ineficaz qualquer ato do segurado que diminua ou extinga, em prejuízo do segurador, os direitos a que se refere este artigo.</i></p>'},
+{tipo:'conteudo', titulo:'Variáveis Técnicas de Sinistro (I)', corpo:'<ul><li><b>Salvados</b> — Bens sinistrados que tenham valor econômico para qualquer das partes contratantes.</li><li><b>Ressarcimento/sub-rogação</b> — É a busca do reembolso feito pela seguradora, no caso de uma indenização paga ao segurado, em consequência de um evento danoso provocado por terceiros.</li><li><b>Franquia</b> — É o valor, previsto na apólice, com o qual o segurado participará em caso de sinistro. Seu objetivo é eliminar o pagamento de sinistros de baixo valor.</li><li><b>Participação Obrigatória do Segurado (POS)</b> — Semelhante à franquia dedutível, a POS é aplicável a toda e qualquer indenização por sinistro, inclusive na eventual perda total do bem segurado.</li></ul>'},
+{tipo:'exemplo', titulo:'P.O.S. — Exemplo (a)', corpo:'<p>Simulando as seguintes situações de sinistro, considerando que a POS seja de 10% da indenização, com um mínimo de R$ 500,00:</p><p><b>a) Se a indenização for de R$ 80.000,00</b></p><div class="form">Aplicação do % da POS = 10% de 80.000 = R$ 8.000,00</div><p>Como R$ 8.000,00 é superior a R$ 500,00 (mínimo da POS), este será o valor adotado. Indenização final = 80.000 − 8.000 = <b>R$ 72.000,00</b>.</p>'},
+{tipo:'exemplo', titulo:'P.O.S. — Exemplo (b e c)', corpo:'<p><b>b) Se a indenização for de R$ 4.000,00</b></p><div class="form">Aplicação do % da POS = 10% de 4.000 = R$ 400,00</div><p>Como R$ 400,00 é inferior a R$ 500,00 (mínimo da POS), este último será o valor adotado. Indenização final = 4.000 − 500 = <b>R$ 3.500,00</b>.</p><p><b>c) Se a indenização for de R$ 400,00</b></p><p>Não haverá indenização, pois o valor dos prejuízos é inferior ao valor mínimo da POS, que é de R$ 500,00.</p>'},
+{tipo:'conteudo', titulo:'Variáveis Técnicas de Sinistro (II) — Valor de Novo e Valor Atual', corpo:'<p>A apuração dos prejuízos pode ser feita pelo Valor de Novo (VN) ou pelo Valor Atual (VA).</p><div class="form">VALOR ATUAL = VALOR DE NOVO − DEPRECIAÇÃO</div><ul><li><b>Bens que sofrem depreciação:</b> bens de uso (máquinas, veículos, móveis, imóveis ou instalações, entre outros).</li><li><b>Bens que NÃO sofrem depreciação:</b> bens de consumo (matérias-primas e mercadorias).</li></ul>'},
+{tipo:'importante', titulo:'Importante — Circular SUSEP nº 621/2021', corpo:'<p>A Circular SUSEP nº 621, de 12 de fevereiro de 2021, em seu artigo 40, parágrafo 2º, tornou obrigatória a prática das seguradoras fixarem em suas condições contratuais os parâmetros de depreciação aplicados aos bens segurados.</p>'},
+{tipo:'importante', titulo:'Importante — Reembolso da depreciação', corpo:'<p>Geralmente, os seguros com indenização pelo Valor Atual praticados pelo mercado preveem o reembolso do valor antes deduzido a título de depreciação, desde que o segurado comprove o início dos reparos ou a reposição dos bens sinistrados dentro de prazos indicados na apólice. Entretanto, a indenização final não pode ultrapassar o limite de <b>duas vezes o Valor Atual (VA)</b>.</p><p>Isso significa que, nesses casos, a indenização total final calculada pelo Valor Atual pode chegar ao Valor de Novo após reembolso dos valores depreciados em até 50%, desde que a reposição dos bens seja comprovada.</p>'},
+{tipo:'exemplo', titulo:'Exemplo — Cálculo de indenização a Valor Atual (1)', corpo:'<p>Para um sinistro de roubo de computador com tempo de uso de pouco mais de 2 anos, cujo Valor de Novo é de R$ 4.000,00, a indenização seria assim calculada:</p><div class="form">VA = VN − DP = 4.000 − 1.200 (depreciação de 30%) = R$ 2.800,00</div><p>Indenização = R$ 2.800,00. Como a Depreciação (1.200) é menor que o VA (2.800), cabe o reembolso total da depreciação, mediante comprovação da reposição:</p><div class="form">Indenização final = VA + DP = 2.800 + 1.200 = R$ 4.000,00 (pagou-se o valor de novo)</div>'},
+{tipo:'exemplo', titulo:'Exemplo — Cálculo de indenização a Valor Atual (2)', corpo:'<p>Considerando os mesmos números do exemplo anterior, porém com tempo de uso do computador de cerca de 5 anos:</p><div class="form">VA = VN − DP = 4.000 − 3.000 (depreciação de 75%) = R$ 1.000,00</div><p>Indenização = R$ 1.000,00. Como a Depreciação (3.000) é maior que o VA (1.000), o reembolso fica limitado ao VA:</p><div class="form">Indenização final = VA + DP limitada ao VA = 1.000 + 1.000 = R$ 2.000,00 (não atingiu o valor de novo)</div>'},
+{tipo:'conteudo', titulo:'Resumo do Processo de Sinistro', corpo:'<p>Fluxo resumido, conforme infográfico do material:</p><ol><li>Seguradora recebe o registro inicial das comunicações de sinistro.</li><li>Analisa eventos e perdas com base no contrato.</li><li>Define valor da indenização.</li><li>Liquida indenização e recupera perdas.</li></ol>'},
+{tipo:'capa', titulo:'Muito Obrigado!', corpo:'<p>Ildebrando Neres<br>ildebrando.neresjr@gmail.com</p><p style="margin-top:8px;font-size:.8rem;">Transcrição fiel do material original em PDF, mantida nesta ferramenta como referência de consulta rápida junto ao questionário de estudo.</p>'}
+];
+
+// ===================== ESTADO =====================
+let totalPerguntas = 0;
+const visitados = new Set();
+
+// ===================== RENDER =====================
+const chevSVG = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
+
+function qaCardHTML(uid, nivel, item){
+  totalPerguntas++;
+  return `<div class="qa-card lvl-${nivel}" data-uid="${uid}">
+    <button class="qa-q" data-uid="${uid}">
+      <span class="qmark">?</span>
+      <span>${item.q}</span>
+      ${chevSVG}
+    </button>
+    <div class="qa-a" data-uid="a-${uid}">
+      <div class="qa-a-inner"><span class="resp-tag">Resposta</span><br>${item.a}</div>
+    </div>
+  </div>`;
+}
+
+function renderTemas(){
+  const toc = document.getElementById('toc');
+  const conteudo = document.getElementById('conteudo');
+  let tocHTML = '<div class="toc-title">Índice de estudo</div>';
+  let contentHTML = '';
+  let uidCounter = 0;
+
+  TEMAS.forEach(tema => {
+    tocHTML += `<a href="#${tema.id}"><span class="n">${tema.numero}</span>${tema.titulo}</a>`;
+
+    let nivelBlocks = '';
+    [1,2,3,4].forEach(n => {
+      const itens = tema.niveis[n] || [];
+      if(itens.length === 0) return;
+      let cards = '';
+      itens.forEach(item => {
+        uidCounter++;
+        cards += qaCardHTML(`${tema.id}-${uidCounter}`, n, item);
+      });
+      nivelBlocks += `<div class="nivel-group lvl-${n}">
+        <div class="nivel-label"><span class="nivel-dot"></span>${NIVEL_NOMES[n]}</div>
+        ${cards}
+      </div>`;
+    });
+
+    contentHTML += `<section class="tema" id="${tema.id}">
+      <div class="tema-head">
+        <div class="stamp"><span class="k">Tema</span><span class="v">${tema.numero}</span></div>
+        <div class="tema-head-text">
+          <h2>${tema.titulo}</h2>
+          <p>${tema.resumo}</p>
+          <div class="tema-actions">
+            <button class="btn-mini" data-action="abrir" data-tema="${tema.id}">Abrir todas</button>
+            <button class="btn-mini" data-action="fechar" data-tema="${tema.id}">Fechar todas</button>
+          </div>
+        </div>
+      </div>
+      <div class="tema-body">${nivelBlocks}</div>
+    </section>`;
+  });
+
+  // Fórmulas
+  tocHTML += `<a href="#formulas" class="special"><span class="n">Σ</span>Fórmulas</a>`;
+  let formulaCards = '';
+  FORMULAS.forEach(f => {
+    formulaCards += `<div class="formula-card">
+      <h4>${f.titulo}</h4>
+      <div class="formula-box">${f.formula}</div>
+      <p class="vars">${f.vars}</p>
+      <div class="regra">${f.regra}</div>
+    </div>`;
+  });
+  contentHTML += `<section class="tema formulas" id="formulas">
+    <div class="tema-head">
+      <div class="stamp"><span class="k">Ref.</span><span class="v">Σ</span></div>
+      <div class="tema-head-text">
+        <h2>Fórmulas e Exemplos Práticos</h2>
+        <p>Ficha de consulta rápida com todas as fórmulas de cálculo de indenização do curso.</p>
+      </div>
+    </div>
+    <div class="formula-grid">${formulaCards}</div>
+  </section>`;
+
+  // Simulado
+  tocHTML += `<a href="#simulado" class="special"><span class="n">✓</span>Simulado Final</a>`;
+  let simItens = '';
+  SIMULADO.forEach(item => {
+    uidCounter++;
+    simItens += qaCardHTML(`sim-${uidCounter}`, 3, item).replace('lvl-3','lvl-sim');
+  });
+  contentHTML += `<section class="tema" id="simulado">
+    <div class="simulado-head">
+      <span class="badge-final">Revisão final</span>
+      <h2 style="font-family:var(--font-display);color:var(--navy);margin:.2rem 0 .4rem;">Simulado de Revisão</h2>
+      <p style="color:var(--muted);margin:0 0 4px;font-size:.92rem;">Perguntas mistas de todos os temas — toque para revelar o gabarito. <span id="contador-simulado">0/${SIMULADO.length}</span> revisadas.</p>
+    </div>
+    <div class="tema-body">${simItens}</div>
+  </section>`;
+
+  // Apresentação na íntegra
+  tocHTML += `<a href="#apresentacao" class="special"><span class="n">📄</span>Apresentação Seguro de Danos</a>`;
+  let slidesHTML = '';
+  SLIDES.forEach((s, idx) => {
+    const numero = String(idx+1).padStart(2,'0');
+    slidesHTML += `<div class="slide-card tipo-${s.tipo}">
+      <div class="slide-card-head">
+        <span class="slide-n">Slide ${numero}</span>
+        <h4>${s.titulo}</h4>
+      </div>
+      ${s.corpo ? `<div class="slide-card-body">${s.corpo}</div>` : ''}
+    </div>`;
+  });
+  contentHTML += `<section class="tema" id="apresentacao">
+    <div class="tema-head">
+      <div class="stamp"><span class="k">Fonte</span><span class="v">PDF</span></div>
+      <div class="tema-head-text">
+        <h2>Apresentação Seguro de Danos</h2>
+        <p>Conteúdo integral do material original (${SLIDES.length} slides), transcrito na ordem da apresentação, para consulta rápida ao lado do questionário.</p>
+      </div>
+    </div>
+    <div class="slides-wrap">${slidesHTML}</div>
+  </section>`;
+
+  toc.innerHTML = tocHTML;
+  conteudo.innerHTML = contentHTML;
+
+  document.getElementById('progresso-txt').textContent = `0 / ${totalPerguntas}`;
+}
+
+// estilo extra para nível "simulado" (reaproveita cor âmbar sutil)
+const styleExtra = document.createElement('style');
+styleExtra.textContent = '.qa-card.lvl-sim{border-left-color:var(--teal);} .qa-card.lvl-sim .qmark{background:var(--teal);}';
+document.head.appendChild(styleExtra);
+
+renderTemas();
+
+// ===================== POSICIONAMENTO DO HEADER (evita título escondido ao navegar) =====================
+function atualizarAlturaHeader(){
+  const header = document.getElementById('site-header');
+  if(!header) return;
+  document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+}
+atualizarAlturaHeader();
+window.addEventListener('resize', atualizarAlturaHeader);
+window.addEventListener('load', atualizarAlturaHeader);
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(atualizarAlturaHeader);
+}
+
+function offsetDeNavegacao(){
+  const header = document.getElementById('site-header');
+  const toc = document.getElementById('toc');
+  let offset = header ? header.offsetHeight : 190;
+  const ehMobile = window.matchMedia('(max-width:960px)').matches;
+  if(ehMobile && toc){ offset += toc.offsetHeight; }
+  return offset + 18;
+}
+
+function irParaSecao(id){
+  const alvo = document.getElementById(id);
+  if(!alvo) return;
+  const destino = alvo.getBoundingClientRect().top + window.pageYOffset - offsetDeNavegacao();
+  window.scrollTo({top: Math.max(destino,0), behavior:'smooth'});
+}
+
+document.getElementById('toc').addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if(!link) return;
+  e.preventDefault();
+  const id = link.getAttribute('href').slice(1);
+  irParaSecao(id);
+  history.replaceState(null, '', '#' + id);
+});
+
+// corrige a posição caso a página seja aberta já com uma âncora na URL
+window.addEventListener('load', () => {
+  if(location.hash){
+    setTimeout(() => irParaSecao(location.hash.slice(1)), 60);
+  }
+});
+
+// ===================== INTERAÇÃO =====================
+function toggleCard(uid, btn){
+  const card = btn.closest('.qa-card');
+  const answer = document.querySelector(`.qa-a[data-uid="a-${uid}"]`);
+  const isOpen = card.classList.toggle('open');
+  if(isOpen){
+    answer.style.maxHeight = answer.scrollHeight + 20 + 'px';
+    if(!visitados.has(uid)){
+      visitados.add(uid);
+      card.classList.add('visited');
+      atualizarProgresso();
+    }
+  } else {
+    answer.style.maxHeight = '0px';
+  }
+}
+
+document.getElementById('conteudo').addEventListener('click', (e) => {
+  const btn = e.target.closest('.qa-q');
+  if(btn){ toggleCard(btn.dataset.uid, btn); return; }
+
+  const action = e.target.closest('.btn-mini');
+  if(action){
+    const tema = document.getElementById(action.dataset.tema);
+    const cards = tema.querySelectorAll('.qa-card');
+    cards.forEach(card => {
+      const q = card.querySelector('.qa-q');
+      const uid = q.dataset.uid;
+      const answer = document.querySelector(`.qa-a[data-uid="a-${uid}"]`);
+      if(action.dataset.action === 'abrir'){
+        card.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 20 + 'px';
+        if(!visitados.has(uid)){ visitados.add(uid); card.classList.add('visited'); }
+      } else {
+        card.classList.remove('open');
+        answer.style.maxHeight = '0px';
+      }
+    });
+    atualizarProgresso();
+  }
+});
+
+function atualizarProgresso(){
+  document.getElementById('progresso-txt').textContent = `${visitados.size} / ${totalPerguntas}`;
+  const pct = totalPerguntas ? (visitados.size/totalPerguntas*100) : 0;
+  document.getElementById('progresso-fill').style.width = pct + '%';
+
+  const simVisit = [...visitados].filter(u => u.startsWith('sim-')).length;
+  const contadorSim = document.getElementById('contador-simulado');
+  if(contadorSim) contadorSim.textContent = `${simVisit}/${SIMULADO.length}`;
+}
+
+// ===================== BUSCA =====================
+document.getElementById('busca').addEventListener('input', (e) => {
+  const termo = e.target.value.trim().toLowerCase();
+  const temas = document.querySelectorAll('main > section.tema');
+
+  temas.forEach(tema => {
+    let algumVisivel = false;
+    tema.querySelectorAll('.nivel-group').forEach(grupo => {
+      let grupoTemVisivel = false;
+      grupo.querySelectorAll('.qa-card').forEach(card => {
+        const texto = card.textContent.toLowerCase();
+        const match = termo === '' || texto.includes(termo);
+        card.style.display = match ? '' : 'none';
+        if(match){ grupoTemVisivel = true; algumVisivel = true; }
+      });
+      grupo.style.display = grupoTemVisivel ? '' : 'none';
+    });
+    // fórmulas e simulado direto (sem nivel-group)
+    tema.querySelectorAll('.formula-grid .formula-card').forEach(card => {
+      const texto = card.textContent.toLowerCase();
+      const match = termo === '' || texto.includes(termo);
+      card.style.display = match ? '' : 'none';
+      if(match) algumVisivel = true;
+    });
+    // slides da apresentação na íntegra
+    tema.querySelectorAll('.slides-wrap .slide-card').forEach(card => {
+      const texto = card.textContent.toLowerCase();
+      const match = termo === '' || texto.includes(termo);
+      card.style.display = match ? '' : 'none';
+      if(match) algumVisivel = true;
+    });
+    if(tema.id === 'formulas' && termo === '') algumVisivel = true;
+  });
+});
+</script>
+</body>
+</html>
